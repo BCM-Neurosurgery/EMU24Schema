@@ -90,7 +90,7 @@ def scrape_electrode_info(patients):
 
         # check if probe data available for patient already - skip if so
         pt_probes = (Probes() & f"patient_id = '{pt_id}'").fetch('probe_id')
-        reconstruction_path = Path(f"{PROJECTWORLDS_PATH}/{patient}Datafile/IMG/Reconstructions/")
+        reconstruction_path = Path(f"{DATALAKE_PATH}/{patient}Datafile/IMG/Reconstructions/")
         if pt_probes.size > 0:
             continue
         csv_glob = f"{patient}*electrodes*.csv"
