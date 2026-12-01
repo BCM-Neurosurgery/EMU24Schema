@@ -1,12 +1,20 @@
+import re
 from pathlib import Path
 
 from setuptools import setup, find_packages
 
 here = Path(__file__).parent
 
+# Single source of truth for the version: emu24/__init__.py
+version = re.search(
+    r'^__version__\s*=\s*["\']([^"\']+)["\']',
+    (here / 'emu24' / '__init__.py').read_text(encoding='utf-8'),
+    re.M,
+).group(1)
+
 setup(
     name='emu24',
-    version='2.1.0',
+    version=version,
     description=(
         'DataJoint schema and pipeline for continuous (24/7) Epilepsy Monitoring Unit recordings: '
         'catalogs Blackrock NSP data and stitches TOC-mode NEV/NSx chunks into task-mode files.'

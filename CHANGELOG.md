@@ -4,25 +4,54 @@ All notable changes to EMU24Schema are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project uses
 [Semantic Versioning](https://semver.org/).
 
-Versions before 2.1.0 were tagged after the fact on the commits that marked each milestone.
+Starting with 2.1.1, every push to `main` is a tagged release. Earlier versions were tagged
+after the fact on the commits that marked each milestone. The package metadata in those older
+commits may report a different version; the git tag is authoritative.
 
-## [2.1.0] - Unreleased
+## [2.1.1] - Unreleased
 
 ### Added
-- `populate.py --patients-file` runs the populate for each active patient listed in a TOML file
-  (#17).
-- Noncommercial research license (`LICENSE.md`).
 - Project documentation: expanded README, this changelog, and `CITATION.cff`.
 - Package metadata: repository URL, Python requirement, dependencies, and `emu24.__version__`.
+- Release workflow (`.github/workflows/release.yml`): every push to `main` is tagged and published
+  as a GitHub Release, and pull requests are checked for a version bump.
 
 ### Changed
-- Updated the default production data paths.
 - `pandas` is now a declared dependency (it was already required by
   `add_patient_brainregions.py`).
+- `setup.py` reads its version from `emu24/__init__.py`.
 
 ### Fixed
-- Errors in `NSPChunks` and stitching are suppressed and logged, so one bad file no longer halts
-  a populate run (#15, #16).
+- `.gitignore` no longer hides `CHANGELOG.md`, and now ignores `build/` and `dist/`.
+
+## [2.1.0] - 2026-10-26
+
+### Added
+- `populate.py --patients-file` runs the populate for each active patient listed in a TOML file.
+  Without it, all patients are populated (#17).
+
+### Changed
+- Updated the default production data-lake path.
+
+## [2.0.3] - 2026-06-04
+
+### Added
+- Noncommercial research license (`LICENSE.md`).
+
+## [2.0.2] - 2026-04-28
+
+### Fixed
+- Errors during stitching are suppressed and logged, so one bad task no longer halts a populate run
+  (#16).
+
+## [2.0.1] - 2025-12-17
+
+### Fixed
+- `NSPChunks` catches a broader range of exceptions, so one bad chunk no longer halts a populate
+  run (#15).
+
+### Removed
+- Accidentally committed `build/` directory.
 
 ## [2.0.0] - 2025-10-10
 
@@ -91,7 +120,11 @@ First production deployment.
 
 Initial schema.
 
-[2.1.0]: https://github.com/BCM-Neurosurgery/EMU24Schema/compare/v2.0.0...HEAD
+[2.1.1]: https://github.com/BCM-Neurosurgery/EMU24Schema/compare/v2.1.0...v2.1.1
+[2.1.0]: https://github.com/BCM-Neurosurgery/EMU24Schema/compare/v2.0.3...v2.1.0
+[2.0.3]: https://github.com/BCM-Neurosurgery/EMU24Schema/compare/v2.0.2...v2.0.3
+[2.0.2]: https://github.com/BCM-Neurosurgery/EMU24Schema/compare/v2.0.1...v2.0.2
+[2.0.1]: https://github.com/BCM-Neurosurgery/EMU24Schema/compare/v2.0.0...v2.0.1
 [2.0.0]: https://github.com/BCM-Neurosurgery/EMU24Schema/compare/v1.2.0...v2.0.0
 [1.2.0]: https://github.com/BCM-Neurosurgery/EMU24Schema/compare/v1.1.0...v1.2.0
 [1.1.0]: https://github.com/BCM-Neurosurgery/EMU24Schema/compare/v1.0.0...v1.1.0

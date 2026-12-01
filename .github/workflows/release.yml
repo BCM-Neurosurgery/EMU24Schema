@@ -1,0 +1,99 @@
+# Every push to main is a tagged release.
+#
+# Pull requests to main: check that the version was bumped and documented,
+#   so the merge can be released.
+# Pushes to main: run the same checks, then create tag v<version> and a
+#   GitHub Release whose notes are that version's CHANGELOG.md section.
+#
+# The version is read from emu24/__init__.py (setup.py reads the same file).
+
+name: Release
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0   # need all tags
+
+      - name: Read version
+        id: version
+        run: |
+          version=$(sed -nE 's/^__version__[[:space:]]*=[[:space:]]*["'\'']([^"'\'']+)["'\''].*/\1/p' emu24/__init__.py)
+          if [ -z "$version" ]; then
+            echo "::error file=emu24/__init__.py::Could not read __version__"
+            exit 1
+          fi
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+          echo "tag=v$version" >> "$GITHUB_OUTPUT"
+          echo "Version: $version"
+
+      - name: Check the version has not been released
+        run: |
+          tag="${{ steps.version.outputs.tag }}"
+          if git rev-parse -q --verify "refs/tags/$tag" >/dev/null; then
+            echo "::error file=emu24/__init__.py::$tag is already released. Every push to main must be a new release: bump __version__ in emu24/__init__.py, add a CHANGELOG.md section, and update CITATION.cff."
+            exit 1
+          fi
+
+      - name: Check CITATION.cff and CHANGELOG.md match the version
+        run: |
+          version="${{ steps.version.outputs.version }}"
+          status=0
+
+          cff_version=$(sed -nE 's/^version:[[:space:]]*"?([^"[:space:]]+)"?.*/\1/p' CITATION.cff)
+          if [ "$cff_version" != "$version" ]; then
+            echo "::error file=CITATION.cff::CITATION.cff version is '$cff_version' but emu24/__init__.py says '$version'"
+            status=1
+          fi
+
+          heading=$(grep -E "^## \[$version\]" CHANGELOG.md || true)
+          if [ -z "$heading" ]; then
+            echo "::error file=CHANGELOG.md::CHANGELOG.md has no '## [$version]' section"
+            status=1
+          elif echo "$heading" | grep -qi unreleased; then
+            echo "::warning file=CHANGELOG.md::The [$version] section is still marked Unreleased; set the release date before merging."
+          fi
+
+          if ! grep -qE '^date-released:' CITATION.cff; then
+            echo "::warning file=CITATION.cff::CITATION.cff has no date-released; set it before merging."
+          fi
+
+          exit $status
+
+      - name: Extract release notes from CHANGELOG.md
+        if: github.event_name == 'push'
+        run: |
+          version="${{ steps.version.outputs.version }}"
+          awk -v v="$version" '
+            $0 ~ "^## \\[" v "\\]" { found = 1; next }
+            found && /^## \[/       { exit }
+            found && /^\[[^]]+\]: / { exit }
+            found                   { print }
+          ' CHANGELOG.md > release-notes.md
+          echo "---- release notes ----"
+          cat release-notes.md
+
+      - name: Create tag and GitHub Release
+        if: github.event_name == 'push'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh release create "${{ steps.version.outputs.tag }}" \
+            --target "$GITHUB_SHA" \
+            --title "${{ steps.version.outputs.tag }}" \
+            --notes-file release-notes.md

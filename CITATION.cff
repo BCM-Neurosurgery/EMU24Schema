@@ -6,8 +6,8 @@ abstract: >-
   recordings. It catalogs Blackrock NSP recordings, stitches TOC-mode NEV/NS3/NS5 chunks into
   task-mode files, and links them to patients, admissions, electrodes and brain regions.
 type: software
-version: 2.1.0
-# TODO: set date-released on the day v2.1.0 is published, e.g.
+version: 2.1.1
+# TODO: set date-released on the day v2.1.1 is published, e.g.
 # date-released: 2026-12-15
 repository-code: "https://github.com/BCM-Neurosurgery/EMU24Schema"
 url: "https://github.com/BCM-Neurosurgery/EMU24Schema"

@@ -69,7 +69,7 @@ python -m venv .venv && source .venv/bin/activate
 pip install .            # or: pip install -r requirements.txt
 ```
 
-To install a specific release, check out its tag first (for example, `git checkout v2.1.0`).
+To install a specific release, check out its tag first (for example, `git checkout v2.1.1`).
 
 ## Configuration
 
@@ -129,12 +129,22 @@ and changes are documented in [`CHANGELOG.md`](CHANGELOG.md). The project follow
 - **Minor:** new tables, scripts or features
 - **Patch:** bug fixes
 
-The installed version is available as `emu24.__version__`.
+**Every push to `main` is a tagged release.** When a pull request merges, the
+[Release workflow](.github/workflows/release.yml) creates the tag `v<version>` and a GitHub
+Release, using that version's `CHANGELOG.md` section as the release notes. The installed version
+is available as `emu24.__version__`.
 
 ## Contributing
 
 Clone the repository, commit your changes on a dedicated branch, and open a pull request to
-`main`. For local development, set up a DataJoint-compatible MySQL database on
+`main`. Because every merge to `main` becomes a release, each pull request must:
+
+1. Bump `__version__` in [`emu24/__init__.py`](emu24/__init__.py). `setup.py` reads it from there.
+2. Add a `## [x.y.z] - YYYY-MM-DD` section to [`CHANGELOG.md`](CHANGELOG.md).
+3. Update `version` and `date-released` in [`CITATION.cff`](CITATION.cff).
+
+The Release workflow checks these on every pull request and fails if the version was already
+released. For local development, set up a DataJoint-compatible MySQL database on
 `localhost:3306`, keep `ENVIRONMENT` unset (development mode), and set `DATALAKE_PATH` and
 `STITCHED_PATH` (see [Configuration](#configuration)).
 
