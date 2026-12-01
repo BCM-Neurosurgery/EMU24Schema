@@ -1,0 +1,44 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it using the metadata below, and cite the preferred publication."
+title: "EMU24Schema: EMU 24/7 Stitching Schema"
+abstract: >-
+  DataJoint schema and processing pipeline for continuous (24/7) Epilepsy Monitoring Unit
+  recordings. It catalogs Blackrock NSP recordings, stitches TOC-mode NEV/NS3/NS5 chunks into
+  task-mode files, and links them to patients, admissions, electrodes and brain regions.
+type: software
+version: 2.1.0
+# TODO: set date-released on the day v2.1.0 is published, e.g.
+# date-released: 2026-12-15
+repository-code: "https://github.com/BCM-Neurosurgery/EMU24Schema"
+url: "https://github.com/BCM-Neurosurgery/EMU24Schema"
+license-url: "https://github.com/BCM-Neurosurgery/EMU24Schema/blob/main/LICENSE.md"
+keywords:
+  - datajoint
+  - neuroscience
+  - epilepsy
+  - intracranial EEG
+  - Blackrock
+  - data pipeline
+# Optional: add ORCIDs to each author (orcid: "https://orcid.org/0000-...").
+authors:
+  - family-names: Fraczek
+    given-names: Tomasz
+    email: tomek.fraczek@bcm.edu
+    affiliation: Baylor College of Medicine
+  - family-names: Steffan
+    given-names: Paul J.
+    affiliation: Baylor College of Medicine
+  - family-names: Ismail
+    given-names: Taha
+    affiliation: Baylor College of Medicine
+  - family-names: Zhou
+    given-names: Yewen
+preferred-citation:
+  type: article
+  title: "Software platform for continuous multimodal recordings in the Epilepsy monitoring unit"
+  status: in-preparation
+  year: 2026
+  authors:
+    - family-names: Fraczek
+      given-names: Tomasz
+    - name: "et al."
