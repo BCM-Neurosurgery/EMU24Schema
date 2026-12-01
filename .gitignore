@@ -2,6 +2,7 @@
 *.pyc
 .idea/:
 *log*
+!CHANGELOG.md
 db/
 db/*
 docker-compose*.yml
@@ -16,4 +17,5 @@ task_ids.txt
 create_tables_mysql.sql
 add_existing_patient_example_chunks*.py
 log.txt
-*.sh
+*.shbuild/
+dist/
